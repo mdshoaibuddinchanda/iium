@@ -1,0 +1,23 @@
+STRING SIMILARITY ANALYSIS REPORT
+==================================================
+
+String 1: '6798564'
+String 2: '1245458'
+
+Total Matches: 2
+Total Mismatches: 7
+Similarity Percentage: 22.22%
+
+DETAILED COMPARISON:
+Position  1: '6' vs '-' → ✗ MISMATCH
+Position  2: '7' vs '1' → ✗ MISMATCH
+Position  3: '9' vs '2' → ✗ MISMATCH
+Position  4: '8' vs '4' → ✗ MISMATCH
+Position  5: '5' vs '5' → ✓ MATCH
+Position  6: '6' vs '-' → ✗ MISMATCH
+Position  7: '4' vs '4' → ✓ MATCH
+Position  8: '-' vs '5' → ✗ MISMATCH
+Position  9: '-' vs '8' → ✗ MISMATCH
+
+Algorithm: Needleman-Wunsch Global Sequence Alignment
+Scoring: Match=+1, Mismatch=-1, Gap=-1

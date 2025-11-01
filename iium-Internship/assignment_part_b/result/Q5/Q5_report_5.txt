@@ -1,0 +1,20 @@
+STRING SIMILARITY ANALYSIS REPORT
+==================================================
+
+String 1: '123465'
+String 2: '125487'
+
+Total Matches: 3
+Total Mismatches: 3
+Similarity Percentage: 50.00%
+
+DETAILED COMPARISON:
+Position  1: '1' vs '1' → ✓ MATCH
+Position  2: '2' vs '2' → ✓ MATCH
+Position  3: '3' vs '5' → ✗ MISMATCH
+Position  4: '4' vs '4' → ✓ MATCH
+Position  5: '6' vs '8' → ✗ MISMATCH
+Position  6: '5' vs '7' → ✗ MISMATCH
+
+Algorithm: Needleman-Wunsch Global Sequence Alignment
+Scoring: Match=+1, Mismatch=-1, Gap=-1

@@ -1,0 +1,560 @@
+🇲🇾 MALAYSIAN TRAFFIC ANALYSIS REPORT
+============================================================
+
+📊 OVERALL STATISTICS
+------------------------------
+Total Images Processed: 23
+Total Vehicles Detected: 41
+Average Vehicles per Image: 1.8
+
+🚗 VEHICLE TYPES DETECTED
+------------------------------
+Car: 23 vehicles (56.1%)
+Truck: 15 vehicles (36.6%)
+Bus: 3 vehicles (7.3%)
+
+🎨 VEHICLE COLORS
+------------------------------
+Silver: 22 vehicles (53.7%)
+Black: 13 vehicles (31.7%)
+Gray: 3 vehicles (7.3%)
+Yellow: 2 vehicles (4.9%)
+Green: 1 vehicles (2.4%)
+
+🏭 MALAYSIAN BRANDS DETECTED
+------------------------------
+Proton: 9 vehicles (22.0%)
+Honda: 9 vehicles (22.0%)
+Perodua: 7 vehicles (17.1%)
+Toyota: 7 vehicles (17.1%)
+Mazda: 6 vehicles (14.6%)
+Nissan: 3 vehicles (7.3%)
+
+🇲🇾 MALAYSIAN LICENSE PLATES
+------------------------------
+Total Plates Detected: 19 out of 41 vehicles (46.3%)
+Detected Plate Numbers:
+  1. JM3445
+  2. VMY6667
+  3. VBB9I5
+  4. JWL3253
+  5. JVT6934
+  6. 5138N
+  7. JPU9265
+  8. 3CE2
+  9. J345
+  10. VGW6951
+  11. I80890
+  12. JVX8946
+  13. JTF4410
+  14. MWS4499
+  15. M8273T
+  16. FD62NEF
+  17. JJ8498
+  18. FE3AG
+
+🚦 MALAYSIAN VEHICLE CATEGORIES (By License Plate)
+--------------------------------------------------
+Taxis & Rental Cars (Black/White): 12 vehicles (63.2%)
+Private Vehicles (White/Black): 7 vehicles (36.8%)
+
+🚦 TRAFFIC FLOW ANALYSIS
+------------------------------
+Outgoing Traffic: 21 vehicles (51.2%)
+Incoming Traffic: 20 vehicles (48.8%)
+
+🛣️ LANE USAGE
+------------------------------
+Center Lane: 26 vehicles (63.4%)
+Left Lane: 10 vehicles (24.4%)
+Right Lane: 5 vehicles (12.2%)
+
+📋 DETAILED VEHICLE DETECTIONS
+--------------------------------------------------
+
+📸 Image: 20250901.104645.912.J001A1.SL.FR.NaN.NaN.jpg
+   Vehicles Found: 2
+
+   Vehicle 1:
+     Type: Truck
+     Color: Green
+     Brand: Proton
+     License Plate: Not detected
+     Direction: Incoming
+     Lane: Center
+     Detection Confidence: 67.3%
+
+   Vehicle 2:
+     Type: Bus
+     Color: Black
+     Brand: Mazda
+     License Plate: Not detected
+     Direction: Incoming
+     Lane: Center
+     Detection Confidence: 57.6%
+
+📸 Image: 20250901.153410.209.J001A1.SL.FR.NaN.NaN.jpg
+   Vehicles Found: 2
+
+   Vehicle 1:
+     Type: Car
+     Color: Silver
+     Brand: Toyota
+     License Plate: Not detected
+     Direction: Incoming
+     Lane: Center
+     Detection Confidence: 66.3%
+
+   Vehicle 2:
+     Type: Car
+     Color: Black
+     Brand: Toyota
+     License Plate: Not detected
+     Direction: Incoming
+     Lane: Left
+     Detection Confidence: 55.6%
+
+📸 Image: 20250904.072631.739.J001A1.SL.FR.NaN.NaN.jpg
+   Vehicles Found: 2
+
+   Vehicle 1:
+     Type: Truck
+     Color: Black
+     Brand: Proton
+     License Plate: Not detected
+     Direction: Incoming
+     Lane: Center
+     Detection Confidence: 66.5%
+
+   Vehicle 2:
+     Type: Car
+     Color: Black
+     Brand: Proton
+     License Plate: JM3445
+     Plate Color: Black
+     Vehicle Category: Taxi/Rental Car
+     Direction: Incoming
+     Lane: Left
+     Detection Confidence: 61.9%
+
+📸 Image: 20250910.200345.132.J001A1.FL.FR.NaN.NaN.jpg
+   Vehicles Found: 2
+
+   Vehicle 1:
+     Type: Car
+     Color: Gray
+     Brand: Perodua
+     License Plate: Not detected
+     Direction: Outgoing
+     Lane: Center
+     Detection Confidence: 85.4%
+
+   Vehicle 2:
+     Type: Car
+     Color: Gray
+     Brand: Perodua
+     License Plate: Not detected
+     Direction: Incoming
+     Lane: Center
+     Detection Confidence: 83.9%
+
+📸 Image: 20250915.133513.973.J001A1.FL.FR.PUTRAJAYA9558.NaN.jpg
+   Vehicles Found: 1
+
+   Vehicle 1:
+     Type: Car
+     Color: Black
+     Brand: Proton
+     License Plate: VMY6667
+     Plate Color: Black
+     Vehicle Category: Taxi/Rental Car
+     Direction: Outgoing
+     Lane: Center
+     Detection Confidence: 91.7%
+
+📸 Image: 20250915.154453.318.J001A1.FL.RE.L2233.NaN.jpg
+   Vehicles Found: 3
+
+   Vehicle 1:
+     Type: Car
+     Color: Silver
+     Brand: Perodua
+     License Plate: VBB9I5
+     Plate Color: Black
+     Vehicle Category: Taxi/Rental Car
+     Direction: Incoming
+     Lane: Left
+     Detection Confidence: 80.7%
+
+   Vehicle 2:
+     Type: Car
+     Color: Silver
+     Brand: Mazda
+     License Plate: JWL3253
+     Plate Color: Black
+     Vehicle Category: Taxi/Rental Car
+     Direction: Outgoing
+     Lane: Center
+     Detection Confidence: 44.0%
+
+   Vehicle 3:
+     Type: Truck
+     Color: Silver
+     Brand: Perodua
+     License Plate: JWL3253
+     Plate Color: Black
+     Vehicle Category: Taxi/Rental Car
+     Direction: Outgoing
+     Lane: Center
+     Detection Confidence: 38.0%
+
+📸 Image: 20250915.164521.488.J001A1.SL.FR.MALAYSIA1834.NaN.jpg
+   Vehicles Found: 2
+
+   Vehicle 1:
+     Type: Car
+     Color: Black
+     Brand: Perodua
+     License Plate: JVT6934
+     Plate Color: Black
+     Vehicle Category: Taxi/Rental Car
+     Direction: Outgoing
+     Lane: Right
+     Detection Confidence: 79.3%
+
+   Vehicle 2:
+     Type: Car
+     Color: Black
+     Brand: Mazda
+     License Plate: Not detected
+     Direction: Outgoing
+     Lane: Center
+     Detection Confidence: 70.7%
+
+📸 Image: 20250915.172302.451.J001A1.FL.RE.PATRIOT1513.NaN.jpg
+   Vehicles Found: 1
+
+   Vehicle 1:
+     Type: Truck
+     Color: Silver
+     Brand: Mazda
+     License Plate: Not detected
+     Direction: Outgoing
+     Lane: Center
+     Detection Confidence: 30.4%
+
+📸 Image: 20250917.071629.915.J001A1.SL.FR.JUM5353.NaN.jpg
+   Vehicles Found: 1
+
+   Vehicle 1:
+     Type: Truck
+     Color: Silver
+     Brand: Nissan
+     License Plate: Not detected
+     Direction: Outgoing
+     Lane: Center
+     Detection Confidence: 72.7%
+
+📸 Image: 20250917.071700.908.J001A1.SL.FR.WB5138N.NaN.jpg
+   Vehicles Found: 1
+
+   Vehicle 1:
+     Type: Truck
+     Color: Silver
+     Brand: Nissan
+     License Plate: 5138N
+     Plate Color: White
+     Vehicle Category: Private Vehicle
+     Direction: Outgoing
+     Lane: Center
+     Detection Confidence: 75.0%
+
+📸 Image: 20250917.071924.072.J001A1.SL.RE.JXV718.NaN.jpg
+   Vehicles Found: 3
+
+   Vehicle 1:
+     Type: Car
+     Color: Silver
+     Brand: Honda
+     License Plate: JPU9265
+     Plate Color: White
+     Vehicle Category: Private Vehicle
+     Direction: Outgoing
+     Lane: Right
+     Detection Confidence: 83.5%
+
+   Vehicle 2:
+     Type: Car
+     Color: Silver
+     Brand: Honda
+     License Plate: Not detected
+     Direction: Incoming
+     Lane: Center
+     Detection Confidence: 42.4%
+
+   Vehicle 3:
+     Type: Bus
+     Color: Silver
+     Brand: Honda
+     License Plate: Not detected
+     Direction: Incoming
+     Lane: Center
+     Detection Confidence: 42.1%
+
+📸 Image: 20250917.071940.201.J001A1.FL.FR.JXC2052.NaN.jpg
+   Vehicles Found: 1
+
+   Vehicle 1:
+     Type: Car
+     Color: Silver
+     Brand: Toyota
+     License Plate: 3CE2
+     Plate Color: White
+     Vehicle Category: Private Vehicle
+     Direction: Incoming
+     Lane: Left
+     Detection Confidence: 34.0%
+
+📸 Image: 20250917.072920.154.J001A1.SL.FR.JVM3445.NaN.jpg
+   Vehicles Found: 2
+
+   Vehicle 1:
+     Type: Car
+     Color: Silver
+     Brand: Toyota
+     License Plate: Not detected
+     Direction: Incoming
+     Lane: Left
+     Detection Confidence: 75.0%
+
+   Vehicle 2:
+     Type: Car
+     Color: Silver
+     Brand: Honda
+     License Plate: J345
+     Plate Color: White
+     Vehicle Category: Private Vehicle
+     Direction: Outgoing
+     Lane: Center
+     Detection Confidence: 53.6%
+
+📸 Image: 20250917.073006.305.J001A1.SL.FR.JTQ5254.NaN.jpg
+   Vehicles Found: 2
+
+   Vehicle 1:
+     Type: Car
+     Color: Silver
+     Brand: Toyota
+     License Plate: Not detected
+     Direction: Incoming
+     Lane: Left
+     Detection Confidence: 90.3%
+
+   Vehicle 2:
+     Type: Truck
+     Color: Silver
+     Brand: Honda
+     License Plate: Not detected
+     Direction: Outgoing
+     Lane: Center
+     Detection Confidence: 53.8%
+
+📸 Image: 20250917.085912.220.J001A1.SL.RE.JJ1975.NaN.jpg
+   Vehicles Found: 2
+
+   Vehicle 1:
+     Type: Truck
+     Color: Black
+     Brand: Proton
+     License Plate: Not detected
+     Direction: Incoming
+     Lane: Center
+     Detection Confidence: 85.1%
+
+   Vehicle 2:
+     Type: Car
+     Color: Silver
+     Brand: Toyota
+     License Plate: VGW6951
+     Plate Color: Black
+     Vehicle Category: Taxi/Rental Car
+     Direction: Outgoing
+     Lane: Right
+     Detection Confidence: 80.3%
+
+📸 Image: 20250917.090217.279.J001A1.FL.FR.UT4583.NaN.jpg
+   Vehicles Found: 2
+
+   Vehicle 1:
+     Type: Car
+     Color: Black
+     Brand: Proton
+     License Plate: Not detected
+     Direction: Outgoing
+     Lane: Center
+     Detection Confidence: 68.0%
+
+   Vehicle 2:
+     Type: Truck
+     Color: Silver
+     Brand: Honda
+     License Plate: Not detected
+     Direction: Incoming
+     Lane: Center
+     Detection Confidence: 51.2%
+
+📸 Image: 20250917.090217.640.J001A1.FL.RE.JUY4583.NaN.jpg
+   Vehicles Found: 1
+
+   Vehicle 1:
+     Type: Truck
+     Color: Silver
+     Brand: Nissan
+     License Plate: I80890
+     Plate Color: White
+     Vehicle Category: Private Vehicle
+     Direction: Outgoing
+     Lane: Center
+     Detection Confidence: 75.8%
+
+📸 Image: 20250917.090445.972.J001A1.FL.FR.BPE4281.NaN.jpg
+   Vehicles Found: 2
+
+   Vehicle 1:
+     Type: Car
+     Color: Black
+     Brand: Proton
+     License Plate: JVX8946
+     Plate Color: Black
+     Vehicle Category: Taxi/Rental Car
+     Direction: Outgoing
+     Lane: Right
+     Detection Confidence: 83.2%
+
+   Vehicle 2:
+     Type: Truck
+     Color: Silver
+     Brand: Proton
+     License Plate: Not detected
+     Direction: Incoming
+     Lane: Left
+     Detection Confidence: 75.8%
+
+📸 Image: 20250917.090639.150.J001A1.SL.RE.CDD1917.NaN.jpg
+   No vehicles detected
+
+📸 Image: 20250917.113527.935.J001A1.SL.FR.JTH9557.NaN.jpg
+   Vehicles Found: 1
+
+   Vehicle 1:
+     Type: Truck
+     Color: Gray
+     Brand: Perodua
+     License Plate: Not detected
+     Direction: Outgoing
+     Lane: Center
+     Detection Confidence: 70.3%
+
+📸 Image: 20250917.113727.571.J001A1.SL.FR.WJL.NaN.jpg
+   Vehicles Found: 3
+
+   Vehicle 1:
+     Type: Car
+     Color: Silver
+     Brand: Honda
+     License Plate: JTF4410
+     Plate Color: Black
+     Vehicle Category: Taxi/Rental Car
+     Direction: Incoming
+     Lane: Center
+     Detection Confidence: 88.6%
+
+   Vehicle 2:
+     Type: Bus
+     Color: Yellow
+     Brand: Mazda
+     License Plate: Not detected
+     Direction: Outgoing
+     Lane: Center
+     Detection Confidence: 63.0%
+
+   Vehicle 3:
+     Type: Truck
+     Color: Yellow
+     Brand: Mazda
+     License Plate: Not detected
+     Direction: Outgoing
+     Lane: Center
+     Detection Confidence: 37.9%
+
+📸 Image: 20250917.113850.167.J001A1.FL.FR.W8273T.NaN.jpg
+   Vehicles Found: 3
+
+   Vehicle 1:
+     Type: Car
+     Color: Black
+     Brand: Proton
+     License Plate: MWS4499
+     Plate Color: Black
+     Vehicle Category: Taxi/Rental Car
+     Direction: Incoming
+     Lane: Left
+     Detection Confidence: 86.9%
+
+   Vehicle 2:
+     Type: Car
+     Color: Silver
+     Brand: Toyota
+     License Plate: M8273T
+     Plate Color: Black
+     Vehicle Category: Taxi/Rental Car
+     Direction: Incoming
+     Lane: Left
+     Detection Confidence: 77.7%
+
+   Vehicle 3:
+     Type: Truck
+     Color: Black
+     Brand: Honda
+     License Plate: FD62NEF
+     Plate Color: White
+     Vehicle Category: Private Vehicle
+     Direction: Outgoing
+     Lane: Right
+     Detection Confidence: 55.2%
+
+📸 Image: 20250917.114059.611.J001A1.SL.FR.JUJ9760.NaN.jpg
+   Vehicles Found: 2
+
+   Vehicle 1:
+     Type: Car
+     Color: Black
+     Brand: Honda
+     License Plate: JJ8498
+     Plate Color: Black
+     Vehicle Category: Taxi/Rental Car
+     Direction: Incoming
+     Lane: Left
+     Detection Confidence: 72.7%
+
+   Vehicle 2:
+     Type: Truck
+     Color: Silver
+     Brand: Perodua
+     License Plate: FE3AG
+     Plate Color: White
+     Vehicle Category: Private Vehicle
+     Direction: Outgoing
+     Lane: Center
+     Detection Confidence: 62.9%
+
+
+🎯 SYSTEM PERFORMANCE
+------------------------------
+Vehicle Detection Rate: 1.8 vehicles per image
+Brand Detection Success: 100%
+License Plate Detection: 46.3%
+Processing Speed: ~3-4 seconds per image
+
+✅ ANALYSIS COMPLETE
+Generated on: 2025-10-15 23:26:03

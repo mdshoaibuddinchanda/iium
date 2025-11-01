@@ -1,0 +1,40 @@
+# ===============================
+# 🚗 Enhanced Vehicle Analysis System
+# ===============================
+# Core CV, OCR, AI, and Web dependencies (CPU build)
+# Compatible with Python 3.8–3.12
+# ===============================
+
+# --- Core Computer Vision & Utilities ---
+opencv-python==4.10.0.84
+mediapipe==0.10.9
+numpy>=1.24
+pillow>=10.0.0
+ultralytics>=8.3.0,<9
+pandas>=2.2.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+scikit-learn>=1.3.0
+tqdm>=4.65.0
+webcolors>=1.13
+
+# --- OCR & Text Recognition ---
+paddleocr>=2.7.0
+easyocr>=1.7.0
+
+# --- Deep Learning & Transformers ---
+transformers>=4.30.0
+accelerate>=0.20.0
+
+# --- PyTorch (CPU build) ---
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.4.1+cpu
+torchvision==0.19.1+cpu
+
+# --- Web Framework ---
+Flask==2.3.2
+Werkzeug==2.3.6
+gunicorn==20.1.0
+
+# --- Testing ---
+pytest==8.3.3

@@ -1,0 +1,22 @@
+STRING SIMILARITY ANALYSIS REPORT
+==================================================
+
+String 1: '5687312'
+String 2: '45;k;ip'
+
+Total Matches: 1
+Total Mismatches: 7
+Similarity Percentage: 12.50%
+
+DETAILED COMPARISON:
+Position  1: '-' vs '4' → ✗ MISMATCH
+Position  2: '5' vs '5' → ✓ MATCH
+Position  3: '6' vs '-' → ✗ MISMATCH
+Position  4: '8' vs ';' → ✗ MISMATCH
+Position  5: '7' vs 'k' → ✗ MISMATCH
+Position  6: '3' vs ';' → ✗ MISMATCH
+Position  7: '1' vs 'i' → ✗ MISMATCH
+Position  8: '2' vs 'p' → ✗ MISMATCH
+
+Algorithm: Needleman-Wunsch Global Sequence Alignment
+Scoring: Match=+1, Mismatch=-1, Gap=-1

@@ -1,0 +1,22 @@
+STRING SIMILARITY ANALYSIS REPORT
+==================================================
+
+String 1: '213548'
+String 2: '1231321'
+
+Total Matches: 3
+Total Mismatches: 5
+Similarity Percentage: 37.50%
+
+DETAILED COMPARISON:
+Position  1: '-' vs '1' → ✗ MISMATCH
+Position  2: '2' vs '2' → ✓ MATCH
+Position  3: '-' vs '3' → ✗ MISMATCH
+Position  4: '1' vs '1' → ✓ MATCH
+Position  5: '3' vs '3' → ✓ MATCH
+Position  6: '5' vs '-' → ✗ MISMATCH
+Position  7: '4' vs '2' → ✗ MISMATCH
+Position  8: '8' vs '1' → ✗ MISMATCH
+
+Algorithm: Needleman-Wunsch Global Sequence Alignment
+Scoring: Match=+1, Mismatch=-1, Gap=-1

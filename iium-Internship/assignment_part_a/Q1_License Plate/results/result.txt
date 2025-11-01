@@ -1,0 +1,220 @@
+🇲🇾 MALAYSIAN LICENSE PLATE ANALYSIS REPORT
+============================================================
+
+📊 SUMMARY
+Total pairs analyzed: 12
+Pairs with damage: 9 (75.0%)
+Text matches: 0 (0.0%)
+Front plate trusted: 3 (25.0%)
+Rear plate trusted: 9 (75.0%)
+Unreadable plates: 0 (0.0%)
+High confidence readings: 9 (75.0%)
+
+📋 DETAILED ANALYSIS
+----------------------------------------
+
+1. car (1)
+   Verdict: NO DAMAGE DETECTED
+   Front: 'J53220' (82.1%)
+   Rear:  'JFS3220' (95.8%)
+   Match: ❌
+
+   🎯 RECOMMENDATION:
+   ✅ Trusted Reading: 'JFS3220'
+   📍 Source: REAR
+   🔒 Confidence: HIGH CONFIDENCE
+   💡 Reason: Text mismatch detected. Rear plate has better quality score (1.03 vs 0.91)
+   ⚠️  Alternative: 'J53220'
+   📊 Reliability Score: 1.03
+
+   ⚠️  Issues: TEXT MISMATCH: 'J53220' vs 'JFS3220'
+
+──────────────────────────────────────────────────
+2. car (10)
+   Verdict: FRONT PLATE DAMAGED
+   Front: 'JKB392' (90.3%)
+   Rear:  'JKB3972' (90.6%)
+   Match: ❌
+
+   🎯 RECOMMENDATION:
+   ✅ Trusted Reading: 'JKB3972'
+   📍 Source: REAR
+   🔒 Confidence: HIGH CONFIDENCE
+   💡 Reason: Text mismatch detected. Rear plate has better quality score (1.00 vs 0.85)
+   ⚠️  Alternative: 'JKB392'
+   📊 Reliability Score: 1.00
+
+   ⚠️  Issues: FRONT: MODERATE DAMAGE - 6/6 chars readable; TEXT MISMATCH: 'JKB392' vs 'JKB3972'
+
+──────────────────────────────────────────────────
+3. car (11)
+   Verdict: BOTH PLATES DAMAGED
+   Front: 'JHR3261' (96.3%)
+   Rear:  '3261' (99.8%)
+   Match: ❌
+
+   🎯 RECOMMENDATION:
+   ✅ Trusted Reading: 'JHR3261'
+   📍 Source: FRONT
+   🔒 Confidence: HIGH CONFIDENCE
+   💡 Reason: Rear reading "3261" appears to be metadata/timestamp, front shows valid plate format
+   ⚠️  Alternative: '3261'
+   📊 Reliability Score: 0.93
+
+   ⚠️  Issues: FRONT: MODERATE DAMAGE - 7/6 chars readable; REAR: MODERATE DAMAGE - 4/6 chars readable; TEXT MISMATCH: 'JHR3261' vs '3261'
+
+──────────────────────────────────────────────────
+4. car (12)
+   Verdict: BOTH PLATES DAMAGED
+   Front: 'JD1254' (35.3%)
+   Rear:  'JDL1254' (92.5%)
+   Match: ❌
+
+   🎯 RECOMMENDATION:
+   ✅ Trusted Reading: 'JDL1254'
+   📍 Source: REAR
+   🔒 Confidence: HIGH CONFIDENCE
+   💡 Reason: Text mismatch detected. Rear plate has better quality score (0.97 vs 0.64)
+   ⚠️  Alternative: 'JD1254'
+   📊 Reliability Score: 0.97
+
+   ⚠️  Issues: FRONT: MILD DAMAGE - 6/6 chars readable; REAR: MILD DAMAGE - 7/6 chars readable; TEXT MISMATCH: 'JD1254' vs 'JDL1254'
+
+──────────────────────────────────────────────────
+5. car (2)
+   Verdict: FRONT PLATE DAMAGED
+   Front: 'B361' (60.7%)
+   Rear:  'BPB3616' (100.0%)
+   Match: ❌
+
+   🎯 RECOMMENDATION:
+   ✅ Trusted Reading: 'BPB3616'
+   📍 Source: REAR
+   🔒 Confidence: HIGH CONFIDENCE
+   💡 Reason: Text mismatch detected. Rear plate has better quality score (1.05 vs 0.60)
+   ⚠️  Alternative: 'B361'
+   📊 Reliability Score: 1.05
+
+   ⚠️  Issues: FRONT: MODERATE DAMAGE - 4/6 chars readable; TEXT MISMATCH: 'B361' vs 'BPB3616'
+
+──────────────────────────────────────────────────
+6. car (3)
+   Verdict: NO DAMAGE DETECTED
+   Front: 'JPH0791' (78.2%)
+   Rear:  'BPC301' (99.5%)
+   Match: ❌
+
+   🎯 RECOMMENDATION:
+   ✅ Trusted Reading: 'BPC301'
+   📍 Source: REAR
+   🔒 Confidence: HIGH CONFIDENCE
+   💡 Reason: Text mismatch detected. Rear plate has better quality score (1.00 vs 0.94)
+   ⚠️  Alternative: 'JPH0791'
+   📊 Reliability Score: 1.00
+
+   ⚠️  Issues: TEXT MISMATCH: 'JPH0791' vs 'BPC301'
+
+──────────────────────────────────────────────────
+7. car (4)
+   Verdict: FRONT PLATE DAMAGED
+   Front: 'JHA' (100.0%)
+   Rear:  'JHA9515' (92.6%)
+   Match: ❌
+
+   🎯 RECOMMENDATION:
+   ✅ Trusted Reading: 'JHA9515'
+   📍 Source: REAR
+   🔒 Confidence: HIGH CONFIDENCE
+   💡 Reason: Front reading "JHA" appears to be metadata/timestamp, rear shows valid plate format
+   ⚠️  Alternative: 'JHA'
+   📊 Reliability Score: 1.01
+
+   ⚠️  Issues: FRONT: MODERATE DAMAGE - 3/6 chars readable; TEXT MISMATCH: 'JHA' vs 'JHA9515'
+
+──────────────────────────────────────────────────
+8. car (5)
+   Verdict: FRONT PLATE DAMAGED
+   Front: 'JJD142' (83.9%)
+   Rear:  'JJD1142' (96.5%)
+   Match: ❌
+
+   🎯 RECOMMENDATION:
+   ✅ Trusted Reading: 'JJD1142'
+   📍 Source: REAR
+   🔒 Confidence: HIGH CONFIDENCE
+   💡 Reason: Text mismatch detected. Rear plate has better quality score (1.03 vs 0.88)
+   ⚠️  Alternative: 'JJD142'
+   📊 Reliability Score: 1.03
+
+   ⚠️  Issues: FRONT: MILD DAMAGE - 6/6 chars readable; TEXT MISMATCH: 'JJD142' vs 'JJD1142'
+
+──────────────────────────────────────────────────
+9. car (6)
+   Verdict: NO DAMAGE DETECTED
+   Front: 'JVH9275' (100.0%)
+   Rear:  'JYC9385' (89.6%)
+   Match: ❌
+
+   🎯 RECOMMENDATION:
+   ✅ Trusted Reading: 'JVH9275'
+   📍 Source: FRONT
+   🔒 Confidence: HIGH CONFIDENCE
+   💡 Reason: Text mismatch detected. Front plate has better quality score (1.05 vs 1.00)
+   ⚠️  Alternative: 'JYC9385'
+   📊 Reliability Score: 1.05
+
+   ⚠️  Issues: TEXT MISMATCH: 'JVH9275' vs 'JYC9385'
+
+──────────────────────────────────────────────────
+10. car (7)
+   Verdict: FRONT PLATE DAMAGED
+   Front: 'PH71' (68.6%)
+   Rear:  'JPH7713' (77.5%)
+   Match: ❌
+
+   🎯 RECOMMENDATION:
+   ✅ Trusted Reading: 'JPH7713'
+   📍 Source: REAR
+   🔒 Confidence: MEDIUM CONFIDENCE
+   💡 Reason: Text mismatch detected. Rear plate has better quality score (0.94 vs 0.64)
+   ⚠️  Alternative: 'PH71'
+   📊 Reliability Score: 0.94
+
+   ⚠️  Issues: FRONT: MODERATE DAMAGE - 4/6 chars readable; TEXT MISMATCH: 'PH71' vs 'JPH7713'
+
+──────────────────────────────────────────────────
+11. car (8)
+   Verdict: FRONT PLATE DAMAGED
+   Front: 'PPH71' (70.6%)
+   Rear:  'JPH7713' (75.2%)
+   Match: ❌
+
+   🎯 RECOMMENDATION:
+   ✅ Trusted Reading: 'JPH7713'
+   📍 Source: REAR
+   🔒 Confidence: MEDIUM CONFIDENCE
+   💡 Reason: Text mismatch detected. Rear plate has better quality score (0.93 vs 0.70)
+   ⚠️  Alternative: 'PPH71'
+   📊 Reliability Score: 0.93
+
+   ⚠️  Issues: FRONT: MODERATE DAMAGE - 5/6 chars readable; TEXT MISMATCH: 'PPH71' vs 'JPH7713'
+
+──────────────────────────────────────────────────
+12. car (9)
+   Verdict: REAR PLATE DAMAGED
+   Front: 'WD7922C' (72.3%)
+   Rear:  '7922C' (25.8%)
+   Match: ❌
+
+   🎯 RECOMMENDATION:
+   ✅ Trusted Reading: 'WD7922C'
+   📍 Source: FRONT
+   🔒 Confidence: MEDIUM CONFIDENCE
+   💡 Reason: Text mismatch detected. Front plate has better quality score (0.91 vs 0.48)
+   ⚠️  Alternative: '7922C'
+   📊 Reliability Score: 0.91
+
+   ⚠️  Issues: REAR: MODERATE DAMAGE - 5/6 chars readable; TEXT MISMATCH: 'WD7922C' vs '7922C'
+
+──────────────────────────────────────────────────
+Generated on: 2025-10-16 23:58:33

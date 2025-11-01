@@ -1,0 +1,243 @@
+import os
+import glob
+import tkinter as tk
+from tkinter import filedialog, messagebox
+from PIL import Image, ImageTk
+import torch
+import torch.nn.functional as F
+
+# FaceNet + detector
+from facenet_pytorch import InceptionResnetV1, MTCNN
+
+# -----------------------------
+# Face model + detector (load once)
+# -----------------------------
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+# Face detector/aligner to 160x160
+mtcnn = MTCNN(image_size=160, margin=20, post_process=True, device=device)
+
+# FaceNet embeddings (pretrained on VGGFace2)
+model = InceptionResnetV1(pretrained='vggface2').eval().to(device)
+
+def face_to_embedding(pil_img):
+    """
+    Detects the most prominent face in a PIL image, aligns to 160x160,
+    and returns a 512-D embedding tensor of shape (1, 512).
+    """
+    if pil_img.mode != "RGB":
+        pil_img = pil_img.convert("RGB")
+
+    # Detect and align face to 160x160; returns CHW tensor in [0,1]
+    face = mtcnn(pil_img)
+    if face is None:
+        return None
+
+    with torch.inference_mode():
+        face = face.unsqueeze(0).to(device)  # (1, 3, 160, 160)
+        emb = model(face)                    # (1, 512)
+    return emb
+
+
+# -----------------------------
+# Gallery support
+# -----------------------------
+def load_gallery_from_dir(root_dir):
+    """
+    Loads all images from root_dir (recursively), detects one face in each,
+    and returns (names, embeddings_tensor, paths). 'name' is taken from the
+    parent folder if subfolders exist, otherwise from the file stem.
+    """
+    exts = ("*.jpg", "*.jpeg", "*.png", "*.bmp", "*.tif", "*.tiff")
+    paths = []
+    for ext in exts:
+        paths.extend(glob.glob(os.path.join(root_dir, "**", ext), recursive=True))
+    if not paths:
+        return [], torch.empty((0, 512)), []
+
+    names, embs, keep_paths = [], [], []
+    for p in paths:
+        try:
+            img = Image.open(p).convert("RGB")
+        except Exception:
+            continue
+
+        emb = face_to_embedding(img)
+        if emb is None:
+            continue
+
+        parent = os.path.basename(os.path.dirname(p))
+        stem = os.path.splitext(os.path.basename(p))[0]
+        # Prefer parent folder as label; else use file stem
+        name = parent if parent and parent not in (os.path.basename(root_dir), "", ".", "..") else stem
+
+        names.append(name)
+        embs.append(emb.squeeze(0).cpu())       # store on CPU
+        keep_paths.append(os.path.abspath(p))   # keep absolute path
+
+    embs_tensor = torch.stack(embs, dim=0) if embs else torch.empty((0, 512))
+    return names, embs_tensor, keep_paths
+
+
+# -----------------------------
+# Tkinter App
+# -----------------------------
+class App:
+    def __init__(self, root):
+        self.root = root
+        self.root.title("Face Recognition (FaceNet + MTCNN)")
+        self.root.geometry("900x700")
+
+        # Scrollable canvas (full-size image)
+        self.canvas_frame = tk.Frame(root)
+        self.canvas_frame.pack(fill="both", expand=True, padx=8, pady=8)
+
+        self.vbar = tk.Scrollbar(self.canvas_frame, orient="vertical")
+        self.hbar = tk.Scrollbar(self.canvas_frame, orient="horizontal")
+        self.canvas = tk.Canvas(
+            self.canvas_frame,
+            xscrollcommand=self.hbar.set,
+            yscrollcommand=self.vbar.set,
+            bg="#f0f0f0"
+        )
+        self.vbar.config(command=self.canvas.yview)
+        self.hbar.config(command=self.canvas.xview)
+
+        self.vbar.pack(side="right", fill="y")
+        self.hbar.pack(side="bottom", fill="x")
+        self.canvas.pack(side="left", fill="both", expand=True)
+
+        # Buttons
+        btn_frame = tk.Frame(root)
+        btn_frame.pack(pady=5)
+        tk.Button(btn_frame, text="Load Gallery", command=self.load_gallery).pack(side=tk.LEFT, padx=5)
+        tk.Button(btn_frame, text="Open Image", command=self.open_image).pack(side=tk.LEFT, padx=5)
+        tk.Button(btn_frame, text="Recognize", command=self.recognize_face).pack(side=tk.LEFT, padx=5)
+
+        # Results box
+        self.result_text = tk.Text(root, height=12, width=100)
+        self.result_text.pack(pady=10)
+
+        # State
+        self.current_image = None                 # PIL.Image
+        self.current_image_path = None            # absolute path to opened image (for self-match skip)
+        self.tk_image_full = None                 # ImageTk.PhotoImage
+        self.gallery_names = []                   # list[str] length N (one per gallery image)
+        self.gallery_embs = torch.empty(0, 512)   # (N, 512) CPU tensor
+        self.gallery_paths = []                   # list[str] absolute paths (length N)
+
+    # ---- UI helper
+    def _say(self, msg):
+        self.result_text.delete(1.0, tk.END)
+        self.result_text.insert(tk.END, msg + "\n")
+
+    # ---- Actions
+    def load_gallery(self):
+        root_dir = filedialog.askdirectory(title="Choose gallery folder")
+        if not root_dir:
+            self._say("No gallery folder selected.")
+            return
+
+        self._say("Loading gallery… (detecting faces & computing embeddings)")
+        names, embs, paths = load_gallery_from_dir(root_dir)
+        if len(names) == 0:
+            messagebox.showwarning("Gallery Empty",
+                                   "No usable face images found (or face detection failed). "
+                                   "Use clear, front-facing portraits.")
+            self.gallery_names = []
+            self.gallery_embs = torch.empty(0, 512)
+            self.gallery_paths = []
+            self._say("Gallery is empty.")
+            return
+
+        self.gallery_names = names
+        self.gallery_embs = embs
+        self.gallery_paths = paths
+        self._say(f"Loaded {len(names)} gallery face(s). Ready to recognize.")
+
+    def open_image(self):
+        try:
+            path = filedialog.askopenfilename(
+                title="Select image",
+                filetypes=[
+                    ("Image files", ("*.jpg", "*.jpeg", "*.png", "*.bmp", "*.tif", "*.tiff")),
+                    ("All files", "*")
+                ]
+            )
+            if not path:
+                self._say("No file selected. Click 'Open Image' again.")
+                return
+
+            self.current_image_path = os.path.abspath(path)
+            img = Image.open(path).convert("RGB")
+            self.current_image = img
+
+            # Show full-size image with scrollbars
+            self.tk_image_full = ImageTk.PhotoImage(img)
+            self.canvas.delete("all")
+            self.canvas.create_image(0, 0, anchor="nw", image=self.tk_image_full)
+            w, h = img.size
+            self.canvas.config(scrollregion=(0, 0, w, h))
+
+            self._say("Image loaded. Click 'Recognize' to identify face.")
+        except Exception as e:
+            messagebox.showerror("Error", f"Failed to open image:\n{e}")
+
+    def recognize_face(self):
+        if self.current_image is None:
+            messagebox.showinfo("Info", "Please open an image first.")
+            return
+        if self.gallery_embs.numel() == 0:
+            messagebox.showinfo("Info", "Please load a gallery first (reference faces).")
+            return
+
+        self._say("Detecting face and computing embedding…")
+        emb = face_to_embedding(self.current_image)
+        if emb is None:
+            self._say("No face detected. Try another image (frontal face, good lighting).")
+            return
+
+        emb_cpu = emb.squeeze(0).cpu().unsqueeze(0)  # (1, 512)
+
+        # Cosine similarity with each gallery image
+        sims = F.cosine_similarity(emb_cpu, self.gallery_embs)  # (N,)
+
+        # --- Optional: skip self-match if the opened image is literally in the gallery ---
+        if self.current_image_path:
+            for i, gpath in enumerate(self.gallery_paths):
+                if os.path.abspath(gpath) == self.current_image_path:
+                    sims[i] = -1.0  # ignore exact same file
+
+        # ---- Aggregate per identity so each person appears once ----
+        # Use MAX similarity across that person's multiple photos
+        by_name = {}
+        for i, name in enumerate(self.gallery_names):
+            s = float(sims[i])
+            if name in by_name:
+                if s > by_name[name]:
+                    by_name[name] = s
+            else:
+                by_name[name] = s
+
+        # Rank unique identities
+        ranked = sorted(by_name.items(), key=lambda kv: kv[1], reverse=True)
+
+        # Show results
+        THRESH = 0.65  # tune for your data
+        best_name, best_sim = ranked[0]
+        self.result_text.delete(1.0, tk.END)
+        if best_sim >= THRESH:
+            self.result_text.insert(tk.END, f"Prediction: {best_name}  (similarity: {best_sim:.3f})\n\n")
+        else:
+            self.result_text.insert(tk.END, f"Best match (below threshold): {best_name}  (sim: {best_sim:.3f})\n")
+            self.result_text.insert(tk.END, f"Result marked as UNKNOWN (threshold={THRESH}).\n\n")
+
+        self.result_text.insert(tk.END, "Top matches (unique people):\n")
+        for i, (name, s) in enumerate(ranked[:5], 1):
+            self.result_text.insert(tk.END, f"{i}. {name}: {s:.3f}\n")
+
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    App(root)
+    root.mainloop()
